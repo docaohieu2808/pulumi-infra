@@ -1,18 +1,22 @@
+# Monthly, one pull request per repository for all ecosystems (keeps Actions minutes and noise low).
 version: 2
+multi-ecosystem-groups:
+  all-dependencies:
+    schedule:
+      interval: monthly
 updates:
-  - package-ecosystem: github-actions
-    directory: /
-    schedule:
-      interval: weekly
-  - package-ecosystem: npm
-    directories:
-      - /infra
-      - /policy
-      - /automation
-      - /custom-provider
-      - /violating-example
-    schedule:
-      interval: weekly
-    groups:
-      pulumi:
-        patterns: ["@pulumi/*"]
+- package-ecosystem: github-actions
+  directory: /
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
+- package-ecosystem: npm
+  directories:
+  - /infra
+  - /policy
+  - /automation
+  - /custom-provider
+  - /violating-example
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
